@@ -1,0 +1,2521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#24c7d9">
+    <meta name="description" content="From amusement parks to sports arenas, we turn ambitious ideas into extraordinary experiences.">
+    <title>3 Flags — Building more than places</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f5f4ed;
+        --muted: rgba(245, 244, 237, .7);
+        --acid: #ffd84d;
+        --aqua: #24c7d9;
+        --coral: #ff5d7a;
+        --line: rgba(245, 244, 237, .24);
+        --page-gutter: clamp(24px, 6.1vw, 96px);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { min-width: 320px; background: #111612; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background: #111612;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      button, a { font: inherit; }
+      a { color: inherit; text-decoration: none; }
+      button { color: inherit; }
+
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: 760px;
+        height: 100svh;
+        max-height: 1100px;
+        overflow: hidden;
+        isolation: isolate;
+        background: #1b211a;
+      }
+
+      .scene,
+      .hero::before,
+      .hero::after {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .scene {
+        z-index: -3;
+        background-position: center;
+        background-size: cover;
+        filter: saturate(1.3) brightness(1.14) contrast(1.03);
+        opacity: 0;
+        transform: scale(1.055);
+        transition: opacity 1.4s ease, transform 7s cubic-bezier(.2, .65, .25, 1);
+      }
+
+      .scene.is-active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .scene--park {
+        background-image: url("https://images.unsplash.com/photo-1502136969935-8d8eef54d77b?auto=format&fit=crop&w=2400&q=88");
+      }
+      .scene--arena {
+        background-image: url("https://images.unsplash.com/photo-1522778526097-ce0a22ceb253?auto=format&fit=crop&w=2400&q=88");
+      }
+      .scene--event {
+        background-image: url("https://images.unsplash.com/photo-1775750776278-bee8a62dbb5f?auto=format&fit=crop&w=2400&q=88");
+      }
+      .scene--factory {
+        background-image: url("https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=2400&q=88");
+      }
+
+      .hero::before {
+        z-index: -2;
+        content: "";
+        background:
+          linear-gradient(90deg, rgba(17, 26, 44, .48) 0%, rgba(17, 26, 44, .28) 42%, rgba(17, 26, 44, .02) 78%),
+          linear-gradient(0deg, rgba(17, 26, 44, .34) 0%, transparent 48%, rgba(36, 199, 217, .08) 100%);
+      }
+
+      .hero::after {
+        z-index: -1;
+        content: "";
+        opacity: .08;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      }
+
+      .site-header {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        left: 0;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        padding: 31px var(--page-gutter);
+        border-bottom: 1px solid rgba(255, 255, 255, .18);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Manrope", sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: .12em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 33px;
+        height: 33px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, .72);
+        border-radius: 50%;
+        color: var(--acid);
+        font-size: 16px;
+        line-height: 1;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: clamp(20px, 3.2vw, 50px);
+      }
+
+      .header-note,
+      .menu-link {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+
+      .header-note { color: var(--muted); }
+
+      .menu-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+      }
+
+      .menu-icon {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-content: center;
+        gap: 5px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+      }
+
+      .menu-icon span {
+        width: 12px;
+        height: 1px;
+        background: var(--ink);
+      }
+
+      .hero-content {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
+        padding: 118px var(--page-gutter) 155px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 25px 4px;
+        color: var(--acid);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .19em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 30px;
+        height: 1px;
+        content: "";
+        background: var(--acid);
+      }
+
+      h1 {
+        max-width: 1020px;
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(44px, 5vw, 80px);
+        font-weight: 600;
+        letter-spacing: -.075em;
+        line-height: .96;
+        text-transform: uppercase;
+      }
+
+      h1 span { display: block; }
+      h1 span:last-child { color: var(--acid); }
+
+      .hero-copy {
+        max-width: 525px;
+        margin: 27px 0 0 4px;
+        color: rgba(245, 244, 237, .8);
+        font-size: clamp(15px, 1.3vw, 18px);
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 13px;
+        margin: 34px 0 0 4px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 53px;
+        align-items: center;
+        justify-content: center;
+        gap: 23px;
+        padding: 0 20px;
+        border: 1px solid transparent;
+        border-radius: 2px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        transition: background .2s ease, border-color .2s ease, color .2s ease;
+      }
+
+      .button--primary {
+        color: #141910;
+        background: var(--acid);
+      }
+
+      .button--primary:hover { background: #ffe681; }
+
+      .button--secondary {
+        border-color: rgba(245, 244, 237, .55);
+        background: rgba(15, 20, 17, .12);
+      }
+
+      .button--secondary:hover {
+        border-color: var(--ink);
+        background: rgba(255, 255, 255, .1);
+      }
+
+      .button svg { width: 15px; height: 15px; }
+
+      .hero-footer {
+        position: absolute;
+        right: var(--page-gutter);
+        bottom: 32px;
+        left: var(--page-gutter);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: end;
+        gap: 18px;
+      }
+
+      .scroll-cue,
+      .scene-caption {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+      }
+
+      .scroll-cue::before {
+        width: 1px;
+        height: 31px;
+        content: "";
+        background: var(--acid);
+      }
+
+      .scene-caption { justify-content: flex-end; text-align: right; }
+      .scene-caption strong { color: var(--ink); font-weight: 600; }
+
+      .slide-controls {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .slide-count {
+        min-width: 39px;
+        color: var(--muted);
+        font-family: "Manrope", sans-serif;
+        font-size: 11px;
+        letter-spacing: .08em;
+      }
+
+      .slide-count strong { color: var(--ink); font-weight: 600; }
+
+      .slide-picker {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .slide-dot {
+        position: relative;
+        width: 28px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .slide-dot::after {
+        position: absolute;
+        top: 11px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        content: "";
+        background: rgba(255, 255, 255, .44);
+        transition: background .2s ease;
+      }
+
+      .slide-dot[aria-current="true"]::after { background: var(--acid); }
+      .slide-dot:focus-visible, .button:focus-visible, a:focus-visible {
+        outline: 2px solid var(--acid);
+        outline-offset: 4px;
+      }
+
+      .pause-button {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .pause-button svg { width: 10px; height: 10px; }
+      .pause-button .play-icon { display: none; }
+      .pause-button[aria-pressed="true"] .pause-icon { display: none; }
+      .pause-button[aria-pressed="true"] .play-icon { display: block; }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .experience-universe {
+        padding: clamp(76px, 9vw, 132px) var(--page-gutter);
+        color: #172019;
+        background: #fff9ee;
+      }
+
+      .experience-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+        margin: 0 0 43px;
+      }
+
+      .experience-kicker {
+        margin: 0 0 17px;
+        color: var(--aqua);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+
+      .experience-heading h2 {
+        max-width: 720px;
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(42px, 6vw, 82px);
+        font-weight: 600;
+        letter-spacing: -.075em;
+        line-height: .96;
+      }
+
+      .experience-intro {
+        max-width: 350px;
+        margin: 0 0 4px;
+        color: #535b52;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .experience-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: 270px 220px 220px;
+        gap: 14px;
+      }
+
+      .experience-card {
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+        color: #fff;
+        background: #343c34;
+        isolation: isolate;
+      }
+
+      .experience-card::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: "";
+        background: linear-gradient(180deg, rgba(10, 15, 13, .12), transparent 38%, rgba(10, 15, 13, .55));
+      }
+
+      .experience-card img {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(1.25) brightness(1.12) contrast(1.02);
+        transition: transform .75s cubic-bezier(.2, .65, .25, 1);
+      }
+
+      .experience-card:hover img,
+      .experience-card:focus-within img {
+        transform: scale(1.06);
+      }
+
+      .experience-card--amusement { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+      .experience-card--water { grid-column: 3 / span 2; grid-row: 1; }
+      .experience-card--events { grid-column: 3; grid-row: 2 / span 2; }
+      .experience-card--sports { grid-column: 4; grid-row: 2; }
+      .experience-card--manufacturing { grid-column: 4; grid-row: 3; }
+      .experience-card--operations { grid-column: 1 / span 2; grid-row: 3; }
+
+      .experience-card-content {
+        position: absolute;
+        inset: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .experience-number {
+        align-self: flex-start;
+        padding: 8px 10px;
+        border: 1px solid rgba(255, 255, 255, .48);
+        background: rgba(15, 20, 17, .2);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .14em;
+      }
+
+      .experience-card-bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .experience-card h3 {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(21px, 2.2vw, 31px);
+        font-weight: 600;
+        letter-spacing: -.045em;
+        line-height: 1.08;
+      }
+
+      .experience-card p {
+        max-width: 360px;
+        margin: 9px 0 0;
+        color: rgba(255, 255, 255, .82);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .experience-explore {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 9px;
+        padding-bottom: 3px;
+        color: rgba(255, 255, 255, .92);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .experience-explore svg {
+        width: 32px;
+        height: 32px;
+        padding: 8px;
+        border: 1px solid rgba(255, 255, 255, .62);
+        border-radius: 50%;
+        transition: color .2s ease, background .2s ease, transform .2s ease;
+      }
+
+      .experience-card:hover .experience-explore svg {
+        color: #172019;
+        background: var(--acid);
+        border-color: var(--acid);
+        transform: translateX(3px);
+      }
+
+      .process-section {
+        overflow: hidden;
+        padding: clamp(80px, 9vw, 132px) var(--page-gutter);
+        color: #172019;
+        background:
+          radial-gradient(ellipse at 87% 14%, rgba(255, 216, 77, .35), transparent 28%),
+          var(--aqua);
+      }
+
+      .process-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: 70px;
+      }
+
+      .process-kicker {
+        margin: 0 0 17px;
+        color: #172019;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+
+      .process-heading h2 {
+        max-width: 760px;
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(42px, 6vw, 82px);
+        font-weight: 600;
+        letter-spacing: -.075em;
+        line-height: .96;
+      }
+
+      .process-heading h2 span { color: var(--coral); }
+
+      .process-intro {
+        max-width: 370px;
+        margin: 0 0 4px;
+        color: rgba(23, 32, 25, .75);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .process-scroll { overflow: visible; }
+
+      .process-journey {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .process-step {
+        position: relative;
+        min-width: 0;
+      }
+
+      .process-step:not(:last-child)::after {
+        position: absolute;
+        z-index: 0;
+        top: 24px;
+        right: -44px;
+        left: 24px;
+        height: 1px;
+        content: "";
+        background: linear-gradient(90deg, var(--coral), var(--acid));
+      }
+
+      .process-marker {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: 49px;
+        height: 49px;
+        place-items: center;
+        border: 1px solid var(--coral);
+        border-radius: 50%;
+        color: #172019;
+        background: var(--acid);
+        font-family: "Manrope", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .process-step-content {
+        min-height: 184px;
+        margin-top: 26px;
+        padding: 20px 14px 0 0;
+        border-top: 1px solid rgba(23, 32, 25, .2);
+      }
+
+      .process-phase {
+        margin: 0 0 12px;
+        color: #172019;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+
+      .process-step h3 {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(18px, 1.6vw, 23px);
+        font-weight: 600;
+        letter-spacing: -.045em;
+        line-height: 1.2;
+      }
+
+      .process-step p:last-child {
+        max-width: 225px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .stats-section {
+        padding: clamp(72px, 8vw, 112px) var(--page-gutter);
+        color: #172019;
+        background: #fff9ee;
+      }
+
+      .stats-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 42px;
+      }
+
+      .stats-kicker {
+        margin: 0 0 14px;
+        color: var(--coral);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+
+      .stats-heading h2 {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(34px, 4.5vw, 60px);
+        font-weight: 600;
+        letter-spacing: -.07em;
+        line-height: 1;
+      }
+
+      .stats-intro {
+        max-width: 320px;
+        margin: 0 0 3px;
+        color: #535b52;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        border-top: 1px solid rgba(23, 32, 25, .2);
+        border-bottom: 1px solid rgba(23, 32, 25, .2);
+      }
+
+      .stat-item {
+        min-width: 0;
+        padding: 28px 20px 30px;
+        border-right: 1px solid rgba(23, 32, 25, .16);
+      }
+
+      .stat-item:first-child { padding-left: 0; }
+      .stat-item:last-child { padding-right: 0; border-right: 0; }
+
+      .stat-value {
+        display: flex;
+        align-items: baseline;
+        gap: 2px;
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(46px, 5vw, 76px);
+        font-weight: 600;
+        letter-spacing: -.075em;
+        line-height: .95;
+        white-space: nowrap;
+        transition: opacity .65s ease, transform .65s cubic-bezier(.2, .65, .25, 1);
+      }
+
+      .js-stats .stats-section:not(.is-visible) .stat-value {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      .stat-plus { color: var(--coral); }
+
+      .stat-label {
+        margin: 14px 0 0;
+        color: #535b52;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        line-height: 1.45;
+        text-transform: uppercase;
+      }
+
+      .portfolio-section {
+        padding: clamp(80px, 9vw, 132px) var(--page-gutter);
+        color: #172019;
+        background: #fff9ee;
+      }
+
+      .portfolio-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: 44px;
+      }
+
+      .portfolio-kicker {
+        margin: 0 0 16px;
+        color: var(--coral);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+
+      .portfolio-heading h2 {
+        max-width: 760px;
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(42px, 6vw, 80px);
+        font-weight: 600;
+        letter-spacing: -.075em;
+        line-height: .96;
+      }
+
+      .portfolio-intro {
+        max-width: 350px;
+        margin: 0 0 4px;
+        color: #535b52;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-rows: 285px 240px 285px;
+        gap: 14px;
+      }
+
+      .project-card {
+        position: relative;
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+        color: #fff;
+        background: #303830;
+        cursor: pointer;
+        isolation: isolate;
+        text-align: left;
+      }
+
+      .project-card::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: "";
+        background: linear-gradient(180deg, rgba(9, 14, 11, .12), transparent 38%, rgba(9, 14, 11, .58));
+      }
+
+      .project-card > img {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(1.25) brightness(1.12) contrast(1.02);
+        transition: transform .75s cubic-bezier(.2, .65, .25, 1);
+      }
+
+      .project-card:hover > img,
+      .project-card:focus-visible > img {
+        transform: scale(1.055);
+      }
+
+      .project-card:focus-visible {
+        outline: 2px solid var(--acid);
+        outline-offset: -5px;
+      }
+
+      .project-card--theme { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+      .project-card--water { grid-column: 8 / span 5; grid-row: 1; }
+      .project-card--sports { grid-column: 8 / span 5; grid-row: 2; }
+      .project-card--events { grid-column: 1 / span 5; grid-row: 3; }
+      .project-card--fitness { grid-column: 6 / span 7; grid-row: 3; }
+
+      .project-card-content {
+        position: absolute;
+        inset: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .project-number {
+        align-self: flex-start;
+        padding: 8px 10px;
+        border: 1px solid rgba(255, 255, 255, .48);
+        background: rgba(15, 20, 17, .2);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .14em;
+      }
+
+      .project-card-bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .project-name {
+        display: block;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(22px, 2.7vw, 38px);
+        font-weight: 600;
+        letter-spacing: -.055em;
+        line-height: 1.08;
+      }
+
+      .project-action {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 10px;
+        color: rgba(255, 255, 255, .94);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .project-action svg {
+        width: 36px;
+        height: 36px;
+        padding: 9px;
+        border: 1px solid rgba(255, 255, 255, .65);
+        border-radius: 50%;
+        transition: color .2s ease, background .2s ease, transform .2s ease;
+      }
+
+      .project-card:hover .project-action svg {
+        transform: translateX(3px);
+        border-color: var(--acid);
+        color: #172019;
+        background: var(--acid);
+      }
+
+      .case-study-dialog {
+        width: min(650px, calc(100vw - 32px));
+        max-height: min(82vh, 760px);
+        overflow: auto;
+        padding: 0;
+        border: 1px solid rgba(23, 32, 25, .16);
+        color: #172019;
+        background: #fff9ee;
+        box-shadow: 0 28px 100px rgba(0, 0, 0, .35);
+      }
+
+      .case-study-dialog::backdrop {
+        background: rgba(7, 11, 8, .78);
+        backdrop-filter: blur(5px);
+      }
+
+      .case-dialog-content { padding: clamp(28px, 5vw, 52px); }
+
+      .case-dialog-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 40px;
+      }
+
+      .case-dialog-kicker {
+        margin: 0;
+        color: var(--coral);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+
+      .case-dialog-close {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        padding: 0;
+        border: 1px solid rgba(23, 32, 25, .28);
+        border-radius: 50%;
+        color: #172019;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .case-dialog-close svg { width: 17px; height: 17px; }
+
+      .case-dialog-content h2 {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(34px, 5vw, 54px);
+        font-weight: 600;
+        letter-spacing: -.07em;
+        line-height: 1;
+      }
+
+      .case-dialog-summary {
+        max-width: 480px;
+        margin: 17px 0 30px;
+        color: #535b52;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      .case-dialog-placeholder {
+        padding: 20px;
+        border: 1px solid rgba(23, 32, 25, .16);
+        background: rgba(255, 255, 255, .42);
+      }
+
+      .case-dialog-placeholder strong {
+        display: block;
+        margin-top: 8px;
+        font-family: "Manrope", sans-serif;
+        font-size: 19px;
+      }
+
+      .case-dialog-placeholder p {
+        margin: 9px 0 0;
+        color: #535b52;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .sports-section {
+        padding: clamp(80px, 9vw, 132px) var(--page-gutter);
+        color: #172019;
+        background: var(--acid);
+      }
+
+      .sports-heading,
+      .engineering-heading,
+      .operations-heading,
+      .events-heading,
+      .why-heading,
+      .partners-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 36px;
+        margin-bottom: 42px;
+      }
+
+      .sports-kicker,
+      .engineering-kicker,
+      .operations-kicker,
+      .events-kicker,
+      .why-kicker,
+      .partners-kicker,
+      .final-kicker {
+        margin: 0 0 15px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+
+      .sports-heading h2,
+      .engineering-heading h2,
+      .operations-heading h2,
+      .events-heading h2,
+      .why-heading h2,
+      .partners-heading h2,
+      .final-cta h2 {
+        max-width: 760px;
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(40px, 5.7vw, 76px);
+        font-weight: 600;
+        letter-spacing: -.075em;
+        line-height: .98;
+      }
+
+      .sports-kicker { color: #172019; }
+      .sports-intro,
+      .engineering-intro,
+      .operations-intro,
+      .events-intro,
+      .why-intro,
+      .partners-intro {
+        max-width: 370px;
+        margin: 0 0 4px;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .sports-intro { color: rgba(32, 24, 21, .76); }
+
+      .sports-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: 260px 240px;
+        gap: 14px;
+      }
+
+      .sports-tile,
+      .event-gallery-card {
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+        background: #292d29;
+        isolation: isolate;
+      }
+
+      .sports-tile::after,
+      .event-gallery-card::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: "";
+        background: linear-gradient(180deg, rgba(10, 15, 13, .08), transparent 30%, rgba(10, 15, 13, .56));
+      }
+
+      .sports-tile img,
+      .event-gallery-card img {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(1.25) brightness(1.12) contrast(1.02);
+        transition: transform .75s cubic-bezier(.2, .65, .25, 1);
+      }
+
+      .sports-tile:hover img,
+      .event-gallery-card:hover img { transform: scale(1.055); }
+
+      .sports-tile--boxing { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+      .sports-tile--tennis { grid-column: 3 / span 2; grid-row: 1; }
+      .sports-tile--gym { grid-column: 3; grid-row: 2; }
+      .sports-tile--arena { grid-column: 4; grid-row: 2; }
+
+      .sports-tile-content {
+        position: absolute;
+        inset: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .sports-index {
+        align-self: flex-start;
+        padding: 7px 9px;
+        border: 1px solid rgba(255, 255, 255, .48);
+        background: rgba(15, 20, 17, .24);
+        font-size: 10px;
+        letter-spacing: .14em;
+      }
+
+      .sports-tile h3,
+      .event-gallery-card h3 {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(21px, 2.4vw, 33px);
+        font-weight: 600;
+        letter-spacing: -.05em;
+        line-height: 1.1;
+      }
+
+      .engineering-section {
+        padding: clamp(80px, 9vw, 132px) var(--page-gutter);
+        color: #172019;
+        background: #fff9ee;
+      }
+
+      .engineering-kicker { color: var(--coral); }
+      .engineering-intro { color: #535b52; }
+      .engineering-heading h2 { max-width: 800px; }
+
+      .engineering-layout {
+        display: grid;
+        grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr);
+        align-items: stretch;
+        gap: clamp(28px, 5vw, 72px);
+      }
+
+      .engineering-capabilities {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-top: 1px solid rgba(23, 32, 25, .18);
+      }
+
+      .engineering-capability {
+        display: grid;
+        grid-template-columns: 35px 1fr 24px;
+        align-items: center;
+        gap: 12px;
+        min-height: 66px;
+        border-bottom: 1px solid rgba(23, 32, 25, .18);
+      }
+
+      .engineering-capability span:first-child {
+        color: var(--aqua);
+        font-family: "Manrope", sans-serif;
+        font-size: 11px;
+      }
+
+      .engineering-capability strong {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .engineering-capability svg {
+        width: 17px;
+        height: 17px;
+        color: var(--aqua);
+      }
+
+      .engineering-visual {
+        position: relative;
+        min-height: 430px;
+        overflow: hidden;
+        background: #202a2d;
+      }
+
+      .engineering-visual > img,
+      .engineering-project-image img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(1.2) brightness(1.1) contrast(1.02);
+      }
+
+      .engineering-visual::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background: linear-gradient(180deg, rgba(10, 16, 18, .04), rgba(10, 16, 18, .28));
+      }
+
+      .engineering-blueprint {
+        position: absolute;
+        z-index: 1;
+        top: 10%;
+        right: 7%;
+        width: 48%;
+        height: 65%;
+        opacity: .8;
+      }
+
+      .engineering-visual-label {
+        position: absolute;
+        z-index: 2;
+        right: 22px;
+        bottom: 20px;
+        left: 22px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+      }
+
+      .engineering-visual-label span:last-child { color: var(--acid); }
+
+      .engineering-showcase {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 210px;
+        margin-top: 20px;
+        border: 1px solid rgba(23, 32, 25, .18);
+      }
+
+      .engineering-showcase-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: clamp(22px, 4vw, 42px);
+      }
+
+      .engineering-showcase-copy p {
+        margin: 0 0 12px;
+        color: var(--coral);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+
+      .engineering-showcase-copy h3 {
+        max-width: 470px;
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(22px, 3vw, 36px);
+        font-weight: 600;
+        letter-spacing: -.05em;
+        line-height: 1.1;
+      }
+
+      .engineering-showcase-copy span {
+        margin-top: 14px;
+        color: #535b52;
+        font-size: 12px;
+      }
+
+      .engineering-project-image { position: relative; min-height: 210px; overflow: hidden; }
+
+      .operations-section {
+        padding: clamp(80px, 9vw, 132px) var(--page-gutter);
+        color: #172326;
+        background: #e8fbfc;
+      }
+
+      .operations-kicker { color: var(--aqua); }
+      .operations-intro { color: #52605d; }
+
+      .operations-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .operation-module {
+        min-height: 210px;
+        padding: 22px;
+        border: 1px solid rgba(23, 35, 38, .13);
+        background: rgba(255, 255, 255, .6);
+      }
+
+      .operation-module-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .operation-index {
+        color: var(--aqua);
+        font-family: "Manrope", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .operation-icon {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid rgba(36, 199, 217, .4);
+        border-radius: 50%;
+        color: var(--aqua);
+      }
+
+      .operation-icon svg { width: 18px; height: 18px; }
+
+      .operation-module h3 {
+        margin: 26px 0 7px;
+        font-family: "Manrope", sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -.035em;
+      }
+
+      .operation-module p {
+        max-width: 310px;
+        margin: 0;
+        color: #52605d;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .operation-indicator {
+        display: flex;
+        gap: 4px;
+        margin-top: 19px;
+      }
+
+      .operation-indicator span {
+        width: 24px;
+        height: 3px;
+        background: rgba(36, 199, 217, .2);
+      }
+
+      .operation-indicator span:nth-child(-n+3) { background: var(--aqua); }
+
+      .events-section {
+        padding: clamp(80px, 9vw, 132px) var(--page-gutter);
+        color: #172019;
+        background: var(--coral);
+      }
+
+      .events-kicker { color: #172019; }
+      .events-intro { color: rgba(23, 32, 25, .78); }
+
+      .events-hero {
+        position: relative;
+        min-height: clamp(360px, 50vw, 620px);
+        overflow: hidden;
+        background: #282f29;
+        isolation: isolate;
+      }
+
+      .events-hero > img {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 54%;
+        filter: saturate(1.28) brightness(1.12) contrast(1.02);
+      }
+
+      .events-hero::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: "";
+        background: linear-gradient(90deg, rgba(8, 12, 10, .5), rgba(8, 12, 10, .04)), linear-gradient(0deg, rgba(8, 12, 10, .26), transparent 58%);
+      }
+
+      .events-hero-content {
+        position: absolute;
+        inset: auto auto 30px 30px;
+        max-width: 600px;
+      }
+
+      .events-hero-content span {
+        color: var(--acid);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+
+      .events-hero-content h3 {
+        margin: 12px 0 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(26px, 4vw, 50px);
+        font-weight: 600;
+        letter-spacing: -.06em;
+        line-height: 1.03;
+      }
+
+      .event-types {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0 52px;
+      }
+
+      .event-type {
+        padding: 10px 13px;
+        border: 1px solid rgba(23, 32, 25, .24);
+        color: rgba(23, 32, 25, .84);
+        font-size: 10px;
+        letter-spacing: .07em;
+      }
+
+      .event-lower {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(240px, .7fr);
+        align-items: stretch;
+        gap: 30px;
+      }
+
+      .event-gallery-heading,
+      .upcoming-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .event-gallery-heading h3,
+      .upcoming-heading h3 {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .event-gallery-heading span,
+      .upcoming-heading span {
+        color: rgba(23, 32, 25, .65);
+        font-size: 10px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .event-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .event-gallery-card { min-height: 180px; }
+
+      .event-gallery-card span {
+        position: absolute;
+        right: 13px;
+        bottom: 13px;
+        left: 13px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+
+      .upcoming-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 230px;
+        padding: 24px;
+        border: 1px solid rgba(23, 32, 25, .2);
+        background: rgba(255, 255, 255, .6);
+      }
+
+      .upcoming-panel p {
+        max-width: 290px;
+        margin: 0;
+        color: rgba(23, 32, 25, .72);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .upcoming-status {
+        align-self: flex-start;
+        padding: 8px 10px;
+        border: 1px solid rgba(23, 32, 25, .3);
+        color: #172019;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      .why-section {
+        padding: clamp(80px, 9vw, 132px) var(--page-gutter);
+        color: #172019;
+        background: #fff9ee;
+      }
+
+      .why-kicker { color: var(--aqua); }
+      .why-intro { color: #535b52; }
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid rgba(23, 32, 25, .18);
+      }
+
+      .why-capability {
+        min-height: 180px;
+        padding: 22px 24px 24px 0;
+        border-bottom: 1px solid rgba(23, 32, 25, .18);
+      }
+
+      .why-capability:nth-child(3n+2),
+      .why-capability:nth-child(3n) { padding-left: 24px; border-left: 1px solid rgba(23, 32, 25, .18); }
+
+      .why-capability span {
+        color: var(--aqua);
+        font-family: "Manrope", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .why-capability h3 {
+        margin: 26px 0 8px;
+        font-family: "Manrope", sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -.04em;
+      }
+
+      .why-capability p {
+        max-width: 300px;
+        margin: 0;
+        color: #535b52;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .partners-section {
+        padding: clamp(80px, 9vw, 132px) var(--page-gutter);
+        color: #172019;
+        background: #fff9ee;
+      }
+
+      .partners-kicker { color: var(--aqua); }
+      .partners-intro { color: #535b52; }
+
+      .partner-wall {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        margin-bottom: 62px;
+        border-top: 1px solid rgba(23, 32, 25, .18);
+        border-bottom: 1px solid rgba(23, 32, 25, .18);
+      }
+
+      .partner-mark {
+        display: grid;
+        min-height: 106px;
+        place-items: center;
+        padding: 15px;
+        border-right: 1px solid rgba(23, 32, 25, .14);
+        color: rgba(23, 32, 25, .7);
+        font-family: "Manrope", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-align: center;
+        text-transform: uppercase;
+        animation: partner-drift 5s ease-in-out infinite;
+      }
+
+      .partner-mark:nth-child(even) { animation-delay: -2.5s; }
+      .partner-mark:last-child { border-right: 0; }
+
+      @keyframes partner-drift {
+        0%, 100% { transform: translateY(0); opacity: .72; }
+        50% { transform: translateY(-4px); opacity: 1; }
+      }
+
+      .partner-note {
+        margin: 12px 0 0;
+        color: rgba(23, 32, 25, .62);
+        font-size: 11px;
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .testimonial-card {
+        min-height: 210px;
+        padding: 22px;
+        border: 1px solid rgba(23, 32, 25, .14);
+        background: rgba(255, 255, 255, .72);
+      }
+
+      .testimonial-card blockquote {
+        margin: 0;
+        color: #172019;
+        font-family: "Manrope", sans-serif;
+        font-size: 18px;
+        letter-spacing: -.03em;
+        line-height: 1.45;
+      }
+
+      .testimonial-card cite {
+        display: block;
+        margin-top: 24px;
+        color: var(--coral);
+        font-size: 9px;
+        font-style: normal;
+        font-weight: 700;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+
+      .collaboration-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .collaboration-heading { margin-top: 42px; }
+
+      .collaboration-list span {
+        padding: 9px 12px;
+        border: 1px solid rgba(23, 32, 25, .2);
+        color: rgba(23, 32, 25, .82);
+        font-size: 10px;
+      }
+
+      .final-cta {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(76px, 9vw, 132px) var(--page-gutter);
+        color: #172019;
+        background: var(--acid);
+        isolation: isolate;
+      }
+
+      .final-cta::after {
+        position: absolute;
+        z-index: -1;
+        top: -34%;
+        right: -7%;
+        width: min(45vw, 620px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(23, 32, 25, .15);
+        border-radius: 50%;
+        box-shadow: 0 0 0 48px rgba(23, 32, 25, .035), 0 0 0 96px rgba(23, 32, 25, .025);
+        content: "";
+      }
+
+      .final-kicker { color: #263248; }
+
+      .final-cta h2 {
+        max-width: 900px;
+        font-size: clamp(44px, 7vw, 92px);
+      }
+
+      .final-cta-copy {
+        max-width: 590px;
+        margin: 24px 0 30px;
+        color: rgba(23, 32, 25, .78);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .final-cta-button {
+        display: inline-flex;
+        min-height: 54px;
+        align-items: center;
+        gap: 24px;
+        padding: 0 20px;
+        color: #f5f4ed;
+        background: #172019;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        transition: background .2s ease, transform .2s ease;
+      }
+
+      .final-cta-button:hover { background: #2b382d; transform: translateY(-2px); }
+      .final-cta-button svg { width: 16px; height: 16px; }
+
+      @media (max-width: 700px) {
+        .hero { min-height: 680px; }
+
+        .scene--park { background-position: 58% center; }
+        .scene--arena { background-position: 60% center; }
+        .scene--event { background-position: 58% center; }
+        .scene--factory { background-position: 62% center; }
+
+        .hero::before {
+          background:
+            linear-gradient(90deg, rgba(10, 15, 13, .5), rgba(10, 15, 13, .2)),
+            linear-gradient(0deg, rgba(10, 15, 13, .4), transparent 58%, rgba(10, 15, 13, .12));
+        }
+
+        .site-header { padding-top: 21px; padding-bottom: 21px; }
+        .brand { font-size: 13px; }
+        .header-note { display: none; }
+        .hero-content { padding-top: 110px; padding-bottom: 155px; }
+        h1 { font-size: clamp(42px, 9vw, 64px); }
+        .hero-copy { max-width: 430px; }
+        .hero-footer { bottom: 24px; grid-template-columns: 1fr auto; }
+        .scene-caption { display: none; }
+      }
+
+      @media (max-width: 900px) {
+        .experience-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
+        .experience-intro { max-width: 520px; }
+        .experience-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-rows: repeat(6, minmax(200px, auto));
+        }
+        .experience-card--amusement { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+        .experience-card--water { grid-column: 1 / span 2; grid-row: 3; }
+        .experience-card--events { grid-column: 1; grid-row: 4 / span 2; }
+        .experience-card--sports { grid-column: 2; grid-row: 4; }
+        .experience-card--manufacturing { grid-column: 2; grid-row: 5; }
+        .experience-card--operations { grid-column: 1 / span 2; grid-row: 6; }
+        .process-heading { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 52px; }
+        .process-intro { max-width: 520px; }
+        .process-scroll {
+          overflow-x: auto;
+          margin-right: calc(-1 * var(--page-gutter));
+          padding: 0 var(--page-gutter) 18px 0;
+          scroll-snap-type: x proximity;
+          scrollbar-color: rgba(255, 216, 77, .65) rgba(245, 244, 237, .12);
+          scrollbar-width: thin;
+        }
+        .process-journey { width: max-content; grid-template-columns: repeat(5, 235px); }
+        .process-step { scroll-snap-align: start; }
+        .stats-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+        .stats-intro { max-width: 520px; }
+        .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .stat-item:nth-child(3) { border-right: 0; }
+        .stat-item:nth-child(-n+3) { border-bottom: 1px solid rgba(23, 32, 25, .16); }
+        .stat-item:nth-child(4), .stat-item:nth-child(5) { border-bottom: 0; }
+        .portfolio-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
+        .portfolio-intro { max-width: 520px; }
+        .project-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-rows: 340px 250px 250px;
+        }
+        .project-card--theme { grid-column: 1 / span 2; grid-row: 1; }
+        .project-card--water { grid-column: 1; grid-row: 2; }
+        .project-card--sports { grid-column: 2; grid-row: 2; }
+        .project-card--events { grid-column: 1; grid-row: 3; }
+        .project-card--fitness { grid-column: 2; grid-row: 3; }
+        .sports-heading, .engineering-heading, .operations-heading, .events-heading,
+        .why-heading, .partners-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
+        .sports-intro, .engineering-intro, .operations-intro, .events-intro,
+        .why-intro, .partners-intro { max-width: 520px; }
+        .sports-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 330px 240px 240px; }
+        .sports-tile--boxing { grid-column: 1 / span 2; grid-row: 1; }
+        .sports-tile--tennis { grid-column: 1; grid-row: 2; }
+        .sports-tile--gym { grid-column: 2; grid-row: 2; }
+        .sports-tile--arena { grid-column: 1 / span 2; grid-row: 3; }
+        .engineering-layout { grid-template-columns: 1fr; }
+        .engineering-capabilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
+        .engineering-visual { min-height: 390px; }
+        .operations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .events-heading, .why-heading, .partners-heading { margin-bottom: 30px; }
+        .event-lower { grid-template-columns: 1fr; }
+        .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .why-capability:nth-child(3n+2), .why-capability:nth-child(3n) { padding-left: 0; border-left: 0; }
+        .why-capability:nth-child(even) { padding-left: 22px; border-left: 1px solid rgba(23, 32, 25, .18); }
+        .why-capability:nth-child(3) { border-left: 0; }
+        .partner-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .partner-mark:nth-child(3) { border-right: 0; }
+        .partner-mark:nth-child(-n+3) { border-bottom: 1px solid rgba(23, 32, 25, .14); }
+        .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 430px) {
+        .hero { min-height: 700px; }
+        .hero-content { padding-right: 22px; padding-left: 22px; }
+        .hero-actions { align-items: stretch; flex-direction: column; max-width: 260px; }
+        .button { justify-content: space-between; }
+        .hero-footer { right: 22px; left: 22px; }
+        .slide-controls { gap: 8px; }
+        .slide-dot { width: 21px; }
+        .experience-card-content { inset: 16px; }
+        .experience-card h3 { font-size: 22px; }
+        .experience-card p { font-size: 12px; }
+        .experience-explore { gap: 0; font-size: 0; }
+        .process-journey { grid-template-columns: repeat(5, 220px); }
+        .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .stat-item { padding: 22px 14px; border-right: 0; border-bottom: 1px solid rgba(23, 32, 25, .16); }
+        .stat-item:nth-child(odd) { border-right: 1px solid rgba(23, 32, 25, .16); }
+        .stat-item:nth-child(5) { border-bottom: 0; }
+        .stat-value { font-size: clamp(42px, 12vw, 58px); }
+        .stat-label { font-size: 10px; }
+        .project-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+        .project-card--theme, .project-card--water, .project-card--sports,
+        .project-card--events, .project-card--fitness {
+          grid-column: 1;
+          grid-row: auto;
+          min-height: 250px;
+        }
+        .project-card--theme { min-height: 340px; }
+        .project-name { font-size: 28px; }
+        .project-card-content { inset: 18px; }
+        .sports-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+        .sports-tile--boxing, .sports-tile--tennis, .sports-tile--gym, .sports-tile--arena {
+          grid-column: 1;
+          grid-row: auto;
+          min-height: 240px;
+        }
+        .sports-tile--boxing { min-height: 320px; }
+        .engineering-capabilities { grid-template-columns: 1fr; }
+        .engineering-visual { min-height: 320px; }
+        .engineering-showcase { grid-template-columns: 1fr; }
+        .engineering-project-image { min-height: 190px; }
+        .operations-grid { grid-template-columns: 1fr; }
+        .operation-module { min-height: 185px; }
+        .events-hero { min-height: 390px; }
+        .events-hero-content { right: 20px; bottom: 20px; left: 20px; }
+        .event-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .event-gallery-card:last-child { grid-column: 1 / span 2; }
+        .why-grid { grid-template-columns: 1fr; }
+        .why-capability, .why-capability:nth-child(even) {
+          min-height: auto;
+          padding: 20px 0;
+          border-left: 0;
+        }
+        .partner-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .partner-mark, .partner-mark:nth-child(3) { min-height: 84px; border-right: 1px solid rgba(23, 32, 25, .14); }
+        .partner-mark:nth-child(even) { border-right: 0; }
+        .partner-mark:nth-child(3), .partner-mark:nth-child(4) { border-bottom: 1px solid rgba(23, 32, 25, .14); }
+        .partner-mark:nth-child(5) { border-bottom: 0; }
+        .testimonial-grid { grid-template-columns: 1fr; }
+        .final-cta::after { top: -8%; right: -42%; width: 90vw; }
+        .final-cta-copy { font-size: 14px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          transition-duration: .01ms !important;
+        }
+        .partner-mark { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="scene scene--park is-active" data-scene="0" aria-hidden="true"></div>
+        <div class="scene scene--arena" data-scene="1" aria-hidden="true"></div>
+        <div class="scene scene--event" data-scene="2" aria-hidden="true"></div>
+        <div class="scene scene--factory" data-scene="3" aria-hidden="true"></div>
+
+        <header class="site-header">
+          <a class="brand" href="#" aria-label="3 Flags home">
+            <span class="brand-mark" aria-hidden="true">3</span>
+            <span>3 FLAGS</span>
+          </a>
+          <div class="header-right">
+            <span class="header-note">Ideas into extraordinary</span>
+            <a class="menu-link" href="#capabilities">
+              <span>Explore</span>
+              <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="hero-content">
+          <p class="eyebrow">We make the memorable</p>
+          <h1 id="hero-title">
+            <span>Building more</span>
+            <span>than places.</span>
+            <span>Creating experiences.</span>
+          </h1>
+          <p class="hero-copy">
+            From amusement parks to sports arenas, manufacturing to destination management —
+            we turn ambitious ideas into extraordinary experiences.
+          </p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#capabilities">
+              Explore our capabilities
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button--secondary" href="mailto:hello@3flags.example">
+              Partner with us
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <a class="scroll-cue" href="#capabilities">Scroll to explore</a>
+          <div class="slide-controls" aria-label="Background scene controls">
+            <span class="slide-count"><strong id="current-slide">01</strong> / 04</span>
+            <div class="slide-picker" role="group" aria-label="Choose a scene">
+              <button class="slide-dot" type="button" aria-label="Show theme park scene" aria-current="true" data-index="0"></button>
+              <button class="slide-dot" type="button" aria-label="Show sports arena scene" aria-current="false" data-index="1"></button>
+              <button class="slide-dot" type="button" aria-label="Show event venue scene" aria-current="false" data-index="2"></button>
+              <button class="slide-dot" type="button" aria-label="Show manufacturing facility scene" aria-current="false" data-index="3"></button>
+            </div>
+            <button class="pause-button" type="button" aria-label="Pause slideshow" aria-pressed="false">
+              <svg class="pause-icon" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 2h2v8H3zm4 0h2v8H7z"/></svg>
+              <svg class="play-icon" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 2.2v7.6L9.5 6 3 2.2z"/></svg>
+            </button>
+          </div>
+          <p class="scene-caption" aria-live="polite"><strong id="scene-name">Theme parks</strong><span>01 — 04</span></p>
+        </div>
+      </section>
+      <section class="experience-universe" id="capabilities" aria-labelledby="experience-title">
+        <div class="experience-heading">
+          <div>
+            <p class="experience-kicker">02 / What we do</p>
+            <h2 id="experience-title">The Experience Universe</h2>
+          </div>
+          <p class="experience-intro">
+            Six worlds. One shared ambition: create places and moments people can't wait to experience.
+          </p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card experience-card--amusement">
+            <img src="https://images.unsplash.com/photo-1502136969935-8d8eef54d77b?auto=format&fit=crop&w=1600&q=85" alt="" loading="lazy">
+            <div class="experience-card-content">
+              <span class="experience-number">01 / 06</span>
+              <div class="experience-card-bottom">
+                <div>
+                  <h3>Amusement Parks</h3>
+                  <p>Immersive worlds built to thrill, delight and bring people together.</p>
+                </div>
+                <span class="experience-explore">Explore<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-card experience-card--water">
+            <img src="https://images.unsplash.com/photo-1642717841683-c0323214617c?auto=format&fit=crop&w=1400&q=85" alt="" loading="lazy">
+            <div class="experience-card-content">
+              <span class="experience-number">02 / 06</span>
+              <div class="experience-card-bottom">
+                <div>
+                  <h3>Water Parks</h3>
+                  <p>Water-led destinations made for all-day discovery.</p>
+                </div>
+                <span class="experience-explore">Explore<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-card experience-card--events">
+            <img src="https://images.unsplash.com/photo-1794013734885-2fd21aacbae1?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy">
+            <div class="experience-card-content">
+              <span class="experience-number">03 / 06</span>
+              <div class="experience-card-bottom">
+                <div>
+                  <h3>Events</h3>
+                  <p>Live moments shaped into lasting memories.</p>
+                </div>
+                <span class="experience-explore">Explore<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-card experience-card--sports">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy">
+            <div class="experience-card-content">
+              <span class="experience-number">04 / 06</span>
+              <div class="experience-card-bottom">
+                <div>
+                  <h3>Sports &amp; Fitness</h3>
+                  <p>Spaces that move people and communities.</p>
+                </div>
+                <span class="experience-explore">Explore<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-card experience-card--manufacturing">
+            <img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy">
+            <div class="experience-card-content">
+              <span class="experience-number">05 / 06</span>
+              <div class="experience-card-bottom">
+                <div>
+                  <h3>Manufacturing</h3>
+                  <p>High-performance facilities designed for what's next.</p>
+                </div>
+                <span class="experience-explore">Explore<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-card experience-card--operations">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85" alt="" loading="lazy">
+            <div class="experience-card-content">
+              <span class="experience-number">06 / 06</span>
+              <div class="experience-card-bottom">
+                <div>
+                  <h3>Facility Operations</h3>
+                  <p>Seamless operations behind exceptional places.</p>
+                </div>
+                <span class="experience-explore">Explore<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="process-section" aria-labelledby="process-title">
+        <div class="process-heading">
+          <div>
+            <p class="process-kicker">03 / From concept to reality</p>
+            <h2 id="process-title">We make ideas <span>operational.</span></h2>
+          </div>
+          <p class="process-intro">
+            From the first spark to sustained growth, every stage is connected, considered and built to perform.
+          </p>
+        </div>
+
+        <div class="process-scroll" tabindex="0" aria-label="Scroll through the five project stages">
+          <div class="process-journey">
+            <article class="process-step">
+              <span class="process-marker">01</span>
+              <div class="process-step-content">
+                <p class="process-phase">Discover</p>
+                <h3>Concept &amp; Planning</h3>
+                <p>Understanding the vision and planning the destination.</p>
+              </div>
+            </article>
+            <article class="process-step">
+              <span class="process-marker">02</span>
+              <div class="process-step-content">
+                <p class="process-phase">Shape</p>
+                <h3>Design &amp; Development</h3>
+                <p>Turning concepts into functional spaces.</p>
+              </div>
+            </article>
+            <article class="process-step">
+              <span class="process-marker">03</span>
+              <div class="process-step-content">
+                <p class="process-phase">Build</p>
+                <h3>Manufacturing &amp; Installation</h3>
+                <p>Building and installing the required infrastructure.</p>
+              </div>
+            </article>
+            <article class="process-step">
+              <span class="process-marker">04</span>
+              <div class="process-step-content">
+                <p class="process-phase">Operate</p>
+                <h3>Operations &amp; Management</h3>
+                <p>Managing people, processes and experiences.</p>
+              </div>
+            </article>
+            <article class="process-step">
+              <span class="process-marker">05</span>
+              <div class="process-step-content">
+                <p class="process-phase">Evolve</p>
+                <h3>Growth &amp; Expansion</h3>
+                <p>Improving performance and creating new opportunities.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="stats-section" aria-labelledby="stats-title">
+        <div class="stats-heading">
+          <div>
+            <p class="stats-kicker">04 / Our impact</p>
+            <h2 id="stats-title">Our World in Numbers</h2>
+          </div>
+          <p class="stats-intro">A growing universe of places, people and possibilities.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-item">
+            <p class="stat-value"><span data-count="6">06</span><span class="stat-plus">+</span></p>
+            <p class="stat-label">Business Verticals</p>
+          </article>
+          <article class="stat-item">
+            <p class="stat-value"><span>XX</span><span class="stat-plus">+</span></p>
+            <p class="stat-label">Projects Delivered</p>
+          </article>
+          <article class="stat-item">
+            <p class="stat-value"><span>XX</span><span class="stat-plus">+</span></p>
+            <p class="stat-label">Facilities Managed</p>
+          </article>
+          <article class="stat-item">
+            <p class="stat-value"><span>XX</span><span class="stat-plus">+</span></p>
+            <p class="stat-label">Events Executed</p>
+          </article>
+          <article class="stat-item">
+            <p class="stat-value"><span>XX</span><span class="stat-plus">+</span></p>
+            <p class="stat-label">Years of Experience</p>
+          </article>
+        </div>
+      </section>
+      <section class="portfolio-section" id="featured-projects" aria-labelledby="portfolio-title">
+        <div class="portfolio-heading">
+          <div>
+            <p class="portfolio-kicker">05 / Featured destinations &amp; projects</p>
+            <h2 id="portfolio-title">Places We've Brought to Life.</h2>
+          </div>
+          <p class="portfolio-intro">Explore the destination types and project stories at the heart of 3 Flags.</p>
+        </div>
+
+        <div class="project-grid">
+          <button class="project-card project-card--theme" type="button" aria-label="Open theme park projects case study" aria-haspopup="dialog" aria-controls="project-case-dialog" data-case-number="01" data-case-title="Theme park projects" data-case-detail="Add the approved project name, destination, visitor experience and outcomes.">
+            <img src="https://images.unsplash.com/photo-1502136969935-8d8eef54d77b?auto=format&fit=crop&w=1800&q=85" alt="" loading="lazy">
+            <span class="project-card-content">
+              <span class="project-number">PROJECT 01</span>
+              <span class="project-card-bottom">
+                <span class="project-name">Theme park projects</span>
+                <span class="project-action">Case study<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </span>
+          </button>
+          <button class="project-card project-card--water" type="button" aria-label="Open water park destinations case study" aria-haspopup="dialog" aria-controls="project-case-dialog" data-case-number="02" data-case-title="Water park destinations" data-case-detail="Add the approved destination, signature attractions, project scope and outcomes.">
+            <img src="https://images.unsplash.com/photo-1642717841683-c0323214617c?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy">
+            <span class="project-card-content">
+              <span class="project-number">PROJECT 02</span>
+              <span class="project-card-bottom">
+                <span class="project-name">Water park destinations</span>
+                <span class="project-action">Case study<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </span>
+          </button>
+          <button class="project-card project-card--sports" type="button" aria-label="Open sports facilities case study" aria-haspopup="dialog" aria-controls="project-case-dialog" data-case-number="03" data-case-title="Sports facilities" data-case-detail="Add the approved facility, performance brief, delivered scope and outcomes.">
+            <img src="https://images.unsplash.com/photo-1522778526097-ce0a22ceb253?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy">
+            <span class="project-card-content">
+              <span class="project-number">PROJECT 03</span>
+              <span class="project-card-bottom">
+                <span class="project-name">Sports facilities</span>
+                <span class="project-action">Case study<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </span>
+          </button>
+          <button class="project-card project-card--events" type="button" aria-label="Open event venues case study" aria-haspopup="dialog" aria-controls="project-case-dialog" data-case-number="04" data-case-title="Event venues" data-case-detail="Add the approved venue, event format, delivery scope and results.">
+            <img src="https://images.unsplash.com/photo-1794013734885-2fd21aacbae1?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy">
+            <span class="project-card-content">
+              <span class="project-number">PROJECT 04</span>
+              <span class="project-card-bottom">
+                <span class="project-name">Event venues</span>
+                <span class="project-action">Case study<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </span>
+          </button>
+          <button class="project-card project-card--fitness" type="button" aria-label="Open fitness centres case study" aria-haspopup="dialog" aria-controls="project-case-dialog" data-case-number="05" data-case-title="Fitness centres" data-case-detail="Add the approved centre, member experience, delivered scope and outcomes.">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1600&q=85" alt="" loading="lazy">
+            <span class="project-card-content">
+              <span class="project-number">PROJECT 05</span>
+              <span class="project-card-bottom">
+                <span class="project-name">Fitness centres</span>
+                <span class="project-action">Case study<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="sports-section" aria-labelledby="sports-title">
+        <div class="sports-heading">
+          <div>
+            <p class="sports-kicker">06 / Beyond entertainment</p>
+            <h2 id="sports-title">Sports &amp; Fitness Infrastructure</h2>
+          </div>
+          <p class="sports-intro">Purpose-built places for movement, competition and community.</p>
+        </div>
+        <div class="sports-grid">
+          <article class="sports-tile sports-tile--boxing">
+            <img src="https://images.unsplash.com/flagged/photo-1574005280900-3ff489fa1f70?auto=format&fit=crop&w=1500&q=85" alt="" loading="lazy">
+            <div class="sports-tile-content"><span class="sports-index">01 / 04</span><h3>Boxing &amp; Combat Sports</h3></div>
+          </article>
+          <article class="sports-tile sports-tile--tennis">
+            <img src="https://images.unsplash.com/photo-1545151414-8a948e1ea54f?auto=format&fit=crop&w=1300&q=85" alt="" loading="lazy">
+            <div class="sports-tile-content"><span class="sports-index">02 / 04</span><h3>Tennis &amp; Racket Sports</h3></div>
+          </article>
+          <article class="sports-tile sports-tile--gym">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy">
+            <div class="sports-tile-content"><span class="sports-index">03 / 04</span><h3>Gym &amp; Fitness</h3></div>
+          </article>
+          <article class="sports-tile sports-tile--arena">
+            <img src="https://images.unsplash.com/photo-1522778526097-ce0a22ceb253?auto=format&fit=crop&w=1400&q=85" alt="" loading="lazy">
+            <div class="sports-tile-content"><span class="sports-index">04 / 04</span><h3>Multi-Sport Arenas</h3></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="engineering-section" aria-labelledby="engineering-title">
+        <div class="engineering-heading">
+          <div>
+            <p class="engineering-kicker">07 / Manufacturing &amp; engineering</p>
+            <h2 id="engineering-title">Engineering the Experiences Behind the Excitement.</h2>
+          </div>
+          <p class="engineering-intro">From precise components to on-site delivery, technical expertise makes ambitious experiences possible.</p>
+        </div>
+
+        <div class="engineering-layout">
+          <div class="engineering-capabilities" aria-label="Engineering capabilities">
+            <div class="engineering-capability"><span>01</span><strong>Equipment manufacturing</strong><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="engineering-capability"><span>02</span><strong>Ride components</strong><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="engineering-capability"><span>03</span><strong>Fabrication</strong><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="engineering-capability"><span>04</span><strong>Engineering</strong><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="engineering-capability"><span>05</span><strong>Installation &amp; maintenance</strong><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="engineering-visual">
+            <img src="https://images.unsplash.com/photo-1698664683348-f9f35b809821?auto=format&fit=crop&w=1800&q=85" alt="" loading="lazy">
+            <svg class="engineering-blueprint" viewBox="0 0 420 340" fill="none" aria-hidden="true">
+              <g stroke="#ffd84d" stroke-width="1">
+                <path d="M48 54h254v188H48zM76 83h198v126H76zM48 270h254M30 54v188M320 54v188"/>
+                <path d="M76 83 274 209M274 83 76 209M176 83v126M76 146h198"/>
+                <circle cx="176" cy="146" r="44"/><circle cx="176" cy="146" r="8"/>
+                <path d="M302 68h34m-34 16h24m-24 16h30M48 287v16m254-16v16m-254-8h254"/>
+              </g>
+            </svg>
+            <div class="engineering-visual-label"><span>Precision / Process / Performance</span><span>07.01 — Technical systems</span></div>
+          </div>
+        </div>
+
+        <article class="engineering-showcase">
+          <div class="engineering-showcase-copy">
+            <p>Project showcase / 01</p>
+            <h3>Built to perform, engineered to endure.</h3>
+            <span>Approved project profile and delivery details to be added.</span>
+          </div>
+          <div class="engineering-project-image">
+            <img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy">
+          </div>
+        </article>
+      </section>
+
+      <section class="operations-section" aria-labelledby="operations-title">
+        <div class="operations-heading">
+          <div>
+            <p class="operations-kicker">08 / Our operational excellence</p>
+            <h2 id="operations-title">We Don't Just Build. We Operate.</h2>
+          </div>
+          <p class="operations-intro">An integrated operating framework to keep people, places and performance moving together.</p>
+        </div>
+        <div class="operations-grid">
+          <article class="operation-module">
+            <div class="operation-module-top"><span class="operation-index">01 / DAILY</span><span class="operation-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h14M10 3v14M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span></div>
+            <h3>Daily facility operations</h3><p>Coordinated routines and on-site oversight for every operating day.</p><div class="operation-indicator" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+          <article class="operation-module">
+            <div class="operation-module-top"><span class="operation-index">02 / PROTECT</span><span class="operation-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16 5v4.4c0 3.8-2.6 6.5-6 8.1-3.4-1.6-6-4.3-6-8.1V5l6-2.5Z" stroke="currentColor" stroke-width="1.3"/><path d="m7.2 9.8 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <h3>Safety &amp; compliance</h3><p>Clear standards and practices woven into the way the site operates.</p><div class="operation-indicator" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+          <article class="operation-module">
+            <div class="operation-module-top"><span class="operation-index">03 / PEOPLE</span><span class="operation-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 17v-1.4A4.6 4.6 0 0 1 7 11h0a4.6 4.6 0 0 1 4.5 4.6V17M13 4.5a2.7 2.7 0 0 1 0 5.2m1.5 2a3.7 3.7 0 0 1 3 3.6V17" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span></div>
+            <h3>Staff &amp; workforce management</h3><p>People, schedules and readiness aligned to the needs of the destination.</p><div class="operation-indicator" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+          <article class="operation-module">
+            <div class="operation-module-top"><span class="operation-index">04 / GUESTS</span><span class="operation-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 15V8.5a7 7 0 0 1 14 0V15M3 13h3v4H4a2 2 0 0 1-2-2v-1a1 1 0 0 1 1-1Zm14 0h-3v4h2a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <h3>Guest experience management</h3><p>Thoughtful service and smooth guest journeys from arrival to farewell.</p><div class="operation-indicator" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+          <article class="operation-module">
+            <div class="operation-module-top"><span class="operation-index">05 / ASSETS</span><span class="operation-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.4 4.2 3.4 3.4-8.6 8.6H3.8v-3.4l8.6-8.6Zm-1.1 1.1 3.4 3.4M3 3h5M3 3v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <h3>Maintenance &amp; technical support</h3><p>Planned care and responsive support for the systems behind the experience.</p><div class="operation-indicator" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+          <article class="operation-module">
+            <div class="operation-module-top"><span class="operation-index">06 / INSIGHT</span><span class="operation-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 16V9m4 7V4m5 12v-5m5 5V7M2 17h16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <h3>Revenue &amp; performance management</h3><p>Operational visibility to support informed decisions and continuous improvement.</p><div class="operation-indicator" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="events-section" aria-labelledby="events-title">
+        <div class="events-heading">
+          <div>
+            <p class="events-kicker">09 / Moments that matter</p>
+            <h2 id="events-title">Events That Bring People Together</h2>
+          </div>
+          <p class="events-intro">From shared celebrations to one-of-a-kind experiences, bring people together around a moment.</p>
+        </div>
+        <div class="events-hero">
+          <img src="https://images.unsplash.com/photo-1775750776278-bee8a62dbb5f?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy">
+          <div class="events-hero-content"><span>Gather / Celebrate / Experience</span><h3>Make the moment unforgettable.</h3></div>
+        </div>
+        <div class="event-types" aria-label="Event formats">
+          <span class="event-type">Corporate events</span>
+          <span class="event-type">Carnivals &amp; festivals</span>
+          <span class="event-type">Sports tournaments</span>
+          <span class="event-type">Live entertainment</span>
+          <span class="event-type">Private events</span>
+          <span class="event-type">Experiential activations</span>
+        </div>
+        <div class="event-lower">
+          <div>
+            <div class="event-gallery-heading"><h3>Past events</h3><span>Gallery preview / event details pending</span></div>
+            <div class="event-gallery">
+              <article class="event-gallery-card"><img src="https://images.unsplash.com/photo-1794013734885-2fd21aacbae1?auto=format&fit=crop&w=900&q=82" alt="" loading="lazy"><span>Live entertainment</span></article>
+              <article class="event-gallery-card"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=82" alt="" loading="lazy"><span>Corporate events</span></article>
+              <article class="event-gallery-card"><img src="https://images.unsplash.com/photo-1775750776278-bee8a62dbb5f?auto=format&fit=crop&w=900&q=82" alt="" loading="lazy"><span>Festivals &amp; activations</span></article>
+            </div>
+          </div>
+          <aside class="upcoming-panel">
+            <div class="upcoming-heading"><h3>Upcoming events</h3><span>Calendar</span></div>
+            <p>Upcoming dates and event announcements will appear here once they are confirmed.</p>
+            <span class="upcoming-status">Dates to be announced</span>
+          </aside>
+        </div>
+      </section>
+
+      <section class="why-section" aria-labelledby="why-title">
+        <div class="why-heading">
+          <div>
+            <p class="why-kicker">10 / Why partners choose us</p>
+            <h2 id="why-title">One partner. Every possibility.</h2>
+          </div>
+          <p class="why-intro">Bring the vision, the challenge or the next big idea. We bring the capabilities to move it forward.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-capability"><span>01 / CONNECTED DELIVERY</span><h3>End-to-End Solutions</h3><p>From early planning through delivery and day-to-day operations.</p></article>
+          <article class="why-capability"><span>02 / CROSS-SECTOR</span><h3>Multi-Industry Expertise</h3><p>Experience across destinations, venues, live events and industry.</p></article>
+          <article class="why-capability"><span>03 / BUILT TO PERFORM</span><h3>Operational Excellence</h3><p>People, systems and service aligned around the guest and the place.</p></article>
+          <article class="why-capability"><span>04 / ENGINEERED</span><h3>Technical Capabilities</h3><p>Manufacturing, installation, engineering and ongoing support.</p></article>
+          <article class="why-capability"><span>05 / BY DESIGN</span><h3>Safety-First Approach</h3><p>Safety and care considered at every stage of the experience.</p></article>
+          <article class="why-capability"><span>06 / READY TO GROW</span><h3>Scalable Management</h3><p>Flexible operating models built to grow with each opportunity.</p></article>
+        </div>
+      </section>
+
+      <section class="partners-section" aria-labelledby="partners-title">
+        <div class="partners-heading">
+          <div>
+            <p class="partners-kicker">11 / In good company</p>
+            <h2 id="partners-title">Our Partners &amp; Clients</h2>
+          </div>
+          <p class="partners-intro">Great destinations are built together. Collaboration is at the heart of every remarkable experience.</p>
+        </div>
+        <div class="partner-wall" aria-label="Partner logo placeholders">
+          <span class="partner-mark">Destination<br>Partner</span>
+          <span class="partner-mark">Venue<br>Partner</span>
+          <span class="partner-mark">Technical<br>Partner</span>
+          <span class="partner-mark">Event<br>Partner</span>
+          <span class="partner-mark">Operations<br>Partner</span>
+          <span class="partner-mark">Community<br>Partner</span>
+        </div>
+        <p class="partner-note">Replace these partner categories with approved client logos and names.</p>
+
+        <div class="testimonial-grid">
+          <article class="testimonial-card"><blockquote>“Approved client testimonial will appear here.”</blockquote><cite>Client name / pending approval</cite></article>
+          <article class="testimonial-card"><blockquote>“Add a verified partner perspective on the collaboration.”</blockquote><cite>Partner name / pending approval</cite></article>
+          <article class="testimonial-card"><blockquote>“Share an approved story about the experience delivered.”</blockquote><cite>Project partner / pending approval</cite></article>
+        </div>
+        <div class="event-gallery-heading collaboration-heading"><h3>Project collaborations</h3><span>Examples to confirm</span></div>
+        <div class="collaboration-list">
+          <span>Destination development</span><span>Venue operations</span><span>Technical delivery</span><span>Event experiences</span>
+        </div>
+      </section>
+
+      <section class="final-cta" aria-labelledby="final-title">
+        <p class="final-kicker">12 / Start something remarkable</p>
+        <h2 id="final-title">Have a Vision? Let's Make It Happen.</h2>
+        <p class="final-cta-copy">Whether you are developing a destination, managing a facility or planning an extraordinary event, let's build something remarkable.</p>
+        <a class="final-cta-button" href="mailto:hello@3flags.example?subject=Start%20a%20Conversation">
+          Start a Conversation
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </section>
+    </main>
+
+    <dialog class="case-study-dialog" id="project-case-dialog" aria-labelledby="case-dialog-title">
+      <div class="case-dialog-content">
+        <div class="case-dialog-top">
+          <p class="case-dialog-kicker"><span id="case-dialog-number">01</span> / Case study</p>
+          <button class="case-dialog-close" type="button" aria-label="Close case study">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <h2 id="case-dialog-title">Project case study</h2>
+        <p class="case-dialog-summary">A dedicated case study for this destination.</p>
+        <div class="case-dialog-placeholder">
+          <p class="case-dialog-kicker">Project profile pending</p>
+          <strong>Approved project details to be added.</strong>
+          <p id="case-dialog-detail">Add the project name, scope, and outcomes when verified information is available.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      (() => {
+        const scenes = Array.from(document.querySelectorAll(".scene"));
+        const dots = Array.from(document.querySelectorAll(".slide-dot"));
+        const currentSlide = document.querySelector("#current-slide");
+        const sceneName = document.querySelector("#scene-name");
+        const pauseButton = document.querySelector(".pause-button");
+        const names = ["Theme parks", "Sports arenas", "Live events", "Manufacturing"];
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const interval = 6000;
+        let activeIndex = 0;
+        let timer;
+        let paused = reducedMotion.matches;
+
+        function showScene(index) {
+          activeIndex = (index + scenes.length) % scenes.length;
+          scenes.forEach((scene, sceneIndex) => {
+            scene.classList.toggle("is-active", sceneIndex === activeIndex);
+          });
+          dots.forEach((dot, dotIndex) => {
+            dot.setAttribute("aria-current", String(dotIndex === activeIndex));
+          });
+          currentSlide.textContent = String(activeIndex + 1).padStart(2, "0");
+          sceneName.textContent = names[activeIndex];
+        }
+
+        function stopTimer() {
+          window.clearInterval(timer);
+          timer = undefined;
+        }
+
+        function startTimer() {
+          stopTimer();
+          if (!paused) timer = window.setInterval(() => showScene(activeIndex + 1), interval);
+          pauseButton.setAttribute("aria-pressed", String(paused));
+          pauseButton.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+        }
+
+        dots.forEach((dot) => {
+          dot.addEventListener("click", () => {
+            showScene(Number(dot.dataset.index));
+            startTimer();
+          });
+        });
+
+        pauseButton.addEventListener("click", () => {
+          paused = !paused;
+          startTimer();
+        });
+
+        reducedMotion.addEventListener("change", (event) => {
+          if (event.matches) paused = true;
+          startTimer();
+        });
+
+        startTimer();
+      })();
+    </script>
+    <script>
+      (() => {
+        const section = document.querySelector(".stats-section");
+        const count = section.querySelector("[data-count]");
+        const target = Number(count.dataset.count);
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        document.documentElement.classList.add("js-stats");
+
+        function revealStats() {
+          section.classList.add("is-visible");
+          if (reducedMotion.matches) {
+            count.textContent = String(target).padStart(2, "0");
+            return;
+          }
+
+          const startedAt = performance.now();
+          const duration = 1000;
+
+          function update(now) {
+            const progress = Math.min((now - startedAt) / duration, 1);
+            const easedProgress = 1 - Math.pow(1 - progress, 3);
+            count.textContent = String(Math.round(target * easedProgress)).padStart(2, "0");
+            if (progress < 1) window.requestAnimationFrame(update);
+          }
+
+          window.requestAnimationFrame(update);
+        }
+
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              observer.disconnect();
+              revealStats();
+            }
+          }, { threshold: .2 });
+          observer.observe(section);
+        } else {
+          revealStats();
+        }
+      })();
+    </script>
+    <script>
+      (() => {
+        const dialog = document.querySelector("#project-case-dialog");
+        const dialogNumber = document.querySelector("#case-dialog-number");
+        const dialogTitle = document.querySelector("#case-dialog-title");
+        const dialogDetail = document.querySelector("#case-dialog-detail");
+
+        document.querySelectorAll(".project-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            dialogNumber.textContent = card.dataset.caseNumber;
+            dialogTitle.textContent = card.dataset.caseTitle;
+            dialogDetail.textContent = card.dataset.caseDetail;
+            dialog.showModal();
+          });
+        });
+
+        dialog.querySelector(".case-dialog-close").addEventListener("click", () => dialog.close());
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && dialog.open) dialog.close();
+        });
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+      })();
+    </script>
+  </body>
+</html>
