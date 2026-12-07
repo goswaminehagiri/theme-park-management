@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111612">
+    <meta name="description" content="From the first masterplan to opening day and beyond, 3 Flags develops and manages memorable theme park destinations.">
+    <title>Theme Park Development &amp; Management — 3 Flags</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #fffdf8;
+        --muted: #5b667a;
+        --acid: #ff5d5d;
+        --sun: #ffd84d;
+        --aqua: #00b4d8;
+        --paper: #fffdf8;
+        --forest: #161d24;
+        --gutter: clamp(24px, 6.1vw, 96px);
+      }
+
+      * { box-sizing: border-box; }
+      html { min-width: 320px; scroll-behavior: smooth; }
+      body {
+        min-width: 320px;
+        margin: 0;
+        color: var(--ink);
+        background: #111612;
+        font-family: "DM Sans", sans-serif;
+      }
+      a { color: inherit; text-decoration: none; }
+      a:focus-visible { outline: 2px solid var(--acid); outline-offset: 5px; }
+
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: min(840px, 100svh);
+        align-items: flex-end;
+        overflow: hidden;
+        isolation: isolate;
+        background: #20271f;
+      }
+      .hero::before,
+      .hero::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: "";
+      }
+      .hero::before {
+        z-index: -2;
+        background: url("https://images.unsplash.com/photo-1502136969935-8d8eef54d77b?auto=format&fit=crop&w=2400&q=88") center 48% / cover;
+        filter: saturate(1.2) brightness(.82);
+        transform: scale(1.02);
+      }
+      .hero::after {
+        background:
+          linear-gradient(90deg, rgba(12, 19, 16, .78), rgba(12, 19, 16, .15) 74%),
+          linear-gradient(0deg, rgba(12, 19, 16, .72), transparent 68%);
+      }
+      .site-header {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        right: 0;
+        left: 0;
+        display: flex;
+        min-height: 88px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px var(--gutter);
+        border-bottom: 1px solid rgba(255, 255, 255, .2);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Manrope", sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: .12em;
+      }
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, .7);
+        border-radius: 50%;
+        color: var(--acid);
+      }
+      .header-link {
+        color: rgba(255, 255, 255, .8);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .hero-content {
+        width: min(100%, 1120px);
+        padding: 180px var(--gutter) 88px;
+      }
+      .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 42px;
+        color: rgba(255, 255, 255, .72);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .breadcrumb span { color: var(--acid); }
+      .eyebrow,
+      .section-kicker {
+        margin: 0 0 18px;
+        color: var(--acid);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+      h1, h2, h3 { font-family: "Manrope", sans-serif; }
+      h1 {
+        max-width: 940px;
+        margin: 0;
+        font-size: clamp(48px, 8vw, 108px);
+        font-weight: 600;
+        letter-spacing: -.075em;
+        line-height: .94;
+        text-transform: uppercase;
+      }
+      h1 span { color: var(--acid); }
+      .hero-copy {
+        max-width: 520px;
+        margin: 25px 0 0;
+        color: rgba(255, 255, 255, .82);
+        font-size: clamp(15px, 1.5vw, 18px);
+        line-height: 1.7;
+      }
+      .hero-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 30px;
+        color: var(--acid);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      .hero-link svg { width: 17px; }
+
+      .capabilities {
+        display: grid;
+        grid-template-columns: minmax(230px, .75fr) 1.5fr;
+        gap: clamp(36px, 8vw, 120px);
+        padding: 74px var(--gutter);
+        color: var(--forest);
+        background: var(--acid);
+      }
+      .capabilities h2 {
+        max-width: 360px;
+        margin: 0;
+        font-size: clamp(30px, 4vw, 48px);
+        font-weight: 600;
+        letter-spacing: -.06em;
+        line-height: 1.02;
+      }
+      .capability-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid rgba(23, 32, 25, .3);
+      }
+      .capability-list li {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        padding: 17px 12px 17px 0;
+        border-bottom: 1px solid rgba(23, 32, 25, .3);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .capability-list li:nth-child(even) { padding-left: 18px; }
+      .capability-list span {
+        color: rgba(23, 32, 25, .58);
+        font-family: "Manrope", sans-serif;
+        font-size: 10px;
+      }
+
+      .story-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: clamp(38px, 8vw, 120px);
+        padding: clamp(78px, 10vw, 142px) var(--gutter);
+        color: var(--forest);
+        background: var(--paper);
+      }
+      .story-section--reverse .story-image { order: 2; }
+      .story-section--reverse .story-copy { order: 1; }
+      .story-image {
+        position: relative;
+        min-height: clamp(340px, 44vw, 570px);
+        overflow: hidden;
+        background: #d7d4c8;
+      }
+      .story-image img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .8s cubic-bezier(.2, .65, .25, 1);
+      }
+      .story-image:hover img { transform: scale(1.035); }
+      .story-image-label {
+        position: absolute;
+        right: 15px;
+        bottom: 15px;
+        padding: 10px 12px;
+        color: #fff;
+        background: rgba(17, 22, 18, .78);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .story-copy { max-width: 510px; }
+      .story-copy .section-kicker { color: #058c98; }
+      .story-copy h2,
+      .projects-heading h2 {
+        margin: 0;
+        font-size: clamp(38px, 5.4vw, 70px);
+        font-weight: 600;
+        letter-spacing: -.075em;
+        line-height: .98;
+      }
+      .story-copy > p:not(.section-kicker) {
+        margin: 22px 0 0;
+        color: #535b52;
+        font-size: 15px;
+        line-height: 1.75;
+      }
+      .story-points {
+        display: grid;
+        gap: 0;
+        margin: 30px 0 0;
+        padding: 0;
+        border-top: 1px solid rgba(23, 32, 25, .18);
+        list-style: none;
+      }
+      .story-points li {
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(23, 32, 25, .18);
+        color: #303b31;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .experience-band {
+        display: grid;
+        grid-template-columns: minmax(220px, .8fr) 1.2fr;
+        align-items: center;
+        gap: 40px;
+        padding: clamp(64px, 8vw, 105px) var(--gutter);
+        color: var(--ink);
+        background: #18251f;
+      }
+      .experience-band .section-kicker { color: var(--aqua); }
+      .experience-band h2 {
+        max-width: 440px;
+        margin: 0;
+        font-size: clamp(34px, 4.4vw, 58px);
+        font-weight: 600;
+        letter-spacing: -.065em;
+        line-height: 1;
+      }
+      .experience-band p:not(.section-kicker) {
+        max-width: 590px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .experience-band strong { color: var(--ink); }
+
+      .projects {
+        padding: clamp(78px, 9vw, 126px) var(--gutter);
+        color: var(--forest);
+        background: #e9eee8;
+      }
+      .projects-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 36px;
+        margin-bottom: 38px;
+      }
+      .projects-heading .section-kicker { color: #058c98; }
+      .projects-heading h2 { max-width: 620px; }
+      .projects-heading > p {
+        max-width: 300px;
+        margin: 0 0 4px;
+        color: #535b52;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      .project-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr 1fr;
+        gap: 14px;
+      }
+      .project-card {
+        position: relative;
+        display: flex;
+        min-height: clamp(260px, 30vw, 390px);
+        align-items: flex-end;
+        overflow: hidden;
+        padding: 22px;
+        color: #fff;
+        background: #27322b;
+        isolation: isolate;
+      }
+      .project-card::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: "";
+        background: linear-gradient(0deg, rgba(10, 15, 13, .78), transparent 70%);
+      }
+      .project-card img {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .7s ease;
+      }
+      .project-card:hover img { transform: scale(1.045); }
+      .project-card span {
+        display: block;
+        color: var(--acid);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      .project-card h3 {
+        margin: 10px 0 5px;
+        font-size: clamp(21px, 2.4vw, 30px);
+        font-weight: 600;
+        letter-spacing: -.04em;
+      }
+      .project-card p {
+        margin: 0;
+        color: rgba(255, 255, 255, .8);
+        font-size: 11px;
+      }
+
+      .contact {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        padding: 58px var(--gutter);
+        color: var(--forest);
+        background: var(--acid);
+      }
+      .contact p {
+        max-width: 620px;
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(24px, 3vw, 38px);
+        font-weight: 600;
+        letter-spacing: -.05em;
+      }
+      .contact a {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 18px;
+        min-height: 52px;
+        padding: 0 18px;
+        color: #fff;
+        background: var(--forest);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .contact a svg { width: 16px; }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 24px var(--gutter);
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .footer a { color: var(--ink); }
+
+      @media (max-width: 760px) {
+        .hero { min-height: 740px; }
+        .hero-content { padding-bottom: 64px; }
+        .capabilities,
+        .experience-band { grid-template-columns: 1fr; gap: 28px; }
+        .story-section { grid-template-columns: 1fr; gap: 35px; }
+        .story-section--reverse .story-image,
+        .story-section--reverse .story-copy { order: initial; }
+        .story-image { min-height: 390px; }
+        .projects-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
+        .project-grid { grid-template-columns: 1fr 1fr; }
+        .project-card:first-child { grid-column: 1 / -1; min-height: 340px; }
+      }
+      @media (max-width: 520px) {
+        .site-header { min-height: 74px; }
+        .header-link { font-size: 9px; }
+        .hero { min-height: 700px; }
+        .breadcrumb { margin-bottom: 30px; }
+        .capability-list { grid-template-columns: 1fr; }
+        .capability-list li:nth-child(even) { padding-left: 0; }
+        .story-image { min-height: 300px; }
+        .project-grid { grid-template-columns: 1fr; }
+        .project-card,
+        .project-card:first-child { grid-column: auto; min-height: 290px; }
+        .contact { align-items: flex-start; flex-direction: column; }
+        .footer { flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .01ms !important; }
+      }
+
+      body {
+        color: var(--forest);
+        background: var(--paper);
+      }
+
+      .hero {
+        display: grid;
+        min-height: min(820px, 100svh);
+        grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+        align-items: stretch;
+        overflow: hidden;
+        color: var(--forest);
+        background: var(--paper);
+      }
+      .hero::before {
+        inset: 0 0 0 46%;
+        background-position: center;
+        filter: saturate(1.28) brightness(1.06);
+        transform: none;
+      }
+      .hero::after {
+        inset: 0 0 0 46%;
+        background: linear-gradient(0deg, rgba(20, 27, 36, .34), rgba(124, 58, 237, .12) 48%, transparent 72%);
+      }
+      .site-header {
+        z-index: 2;
+        border-bottom-color: rgba(20, 27, 36, .12);
+      }
+      .brand-mark {
+        border: 1.5px solid var(--sun);
+        color: var(--forest);
+        background: var(--sun);
+      }
+      .header-link { color: var(--forest); }
+      .hero-content {
+        position: relative;
+        grid-column: 1;
+        align-self: center;
+        width: auto;
+        max-width: none;
+        padding: 150px 36px 74px var(--gutter);
+      }
+      .hero-content::after {
+        position: absolute;
+        top: 56%;
+        right: -96%;
+        display: grid;
+        width: 132px;
+        aspect-ratio: 1;
+        place-items: center;
+        padding: 20px;
+        border: 1.5px solid rgba(255, 255, 255, .85);
+        border-radius: 50%;
+        color: var(--forest);
+        background: var(--sun);
+        box-shadow: 0 12px 28px rgba(22, 29, 36, .18);
+        content: "MAKE ROOM FOR WONDER";
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .16em;
+        line-height: 1.6;
+        text-align: center;
+        transform: rotate(9deg);
+      }
+      .breadcrumb {
+        margin-bottom: 32px;
+        color: #707987;
+      }
+      .breadcrumb span { color: var(--acid); }
+      .eyebrow,
+      .section-kicker { color: var(--acid); }
+      h1 {
+        max-width: 660px;
+        font-size: clamp(54px, 6.4vw, 90px);
+        letter-spacing: -.085em;
+        line-height: .9;
+        text-transform: none;
+      }
+      h1 span { color: var(--acid); }
+      .hero-copy {
+        max-width: 460px;
+        color: #596477;
+        font-size: 15px;
+      }
+      .hero-link { color: #c64a31; }
+
+      .capabilities {
+        grid-template-columns: minmax(220px, .7fr) 1.3fr;
+        gap: clamp(40px, 9vw, 135px);
+        padding-top: 82px;
+        padding-bottom: 82px;
+        color: var(--forest);
+        background: #e6f9fc;
+      }
+      .capabilities h2 {
+        font-size: clamp(34px, 4vw, 54px);
+        letter-spacing: -.07em;
+      }
+      .capability-list { border-top-color: rgba(22, 29, 36, .18); }
+      .capability-list li {
+        border-bottom-color: rgba(22, 29, 36, .18);
+        font-size: 14px;
+      }
+      .capability-list span { color: #008ca8; font-weight: 800; }
+
+      .story-section {
+        grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr);
+        gap: clamp(42px, 8vw, 118px);
+        padding-top: clamp(88px, 10vw, 148px);
+        padding-bottom: clamp(88px, 10vw, 148px);
+        background: var(--paper);
+      }
+      .story-section--reverse {
+        grid-template-columns: minmax(280px, .88fr) minmax(0, 1.12fr);
+        color: var(--forest);
+        background: #f5f7fa;
+      }
+      .story-image {
+        min-height: clamp(350px, 43vw, 570px);
+        overflow: hidden;
+        border-radius: 16px;
+        box-shadow: 16px 16px 0 rgba(0, 180, 216, .18);
+      }
+      .story-image img {
+        filter: saturate(1.18) brightness(1.04);
+      }
+      .story-section--reverse .story-image { box-shadow: 16px 16px 0 var(--sun); }
+      .story-image-label {
+        border-radius: 999px;
+        background: rgba(22, 29, 36, .84);
+        backdrop-filter: blur(6px);
+      }
+      .story-copy .section-kicker { color: var(--acid); }
+      .story-section--reverse .story-copy .section-kicker { color: #008ca8; }
+      .story-copy h2,
+      .projects-heading h2 {
+        font-size: clamp(40px, 5vw, 68px);
+        letter-spacing: -.08em;
+      }
+      .story-copy > p:not(.section-kicker) { color: #475569; }
+      .story-section--reverse .story-copy > p:not(.section-kicker) { color: #475569; }
+      .story-points { border-top-color: rgba(22, 29, 36, .16); }
+      .story-points li {
+        border-bottom-color: rgba(22, 29, 36, .16);
+        color: var(--forest);
+      }
+      .story-section--reverse .story-points { border-top-color: rgba(22, 29, 36, .16); }
+      .story-section--reverse .story-points li {
+        border-bottom-color: rgba(22, 29, 36, .16);
+        color: var(--forest);
+      }
+
+      .experience-band {
+        grid-template-columns: minmax(240px, .85fr) 1.15fr;
+        gap: clamp(36px, 8vw, 120px);
+        padding-top: clamp(74px, 9vw, 118px);
+        padding-bottom: clamp(74px, 9vw, 118px);
+        color: var(--forest);
+        background: var(--sun);
+      }
+      .experience-band .section-kicker { color: var(--acid); }
+      .experience-band h2 { font-size: clamp(38px, 5vw, 62px); }
+      .experience-band p:not(.section-kicker) {
+        color: rgba(22, 29, 36, .82);
+        font-size: 16px;
+      }
+      .experience-band strong { color: var(--forest); text-decoration: underline; text-decoration-color: var(--acid); text-underline-offset: 4px; }
+
+      .projects {
+        color: var(--forest);
+        background: #fffdf8;
+      }
+      .projects-heading .section-kicker { color: #008ca8; }
+      .projects-heading > p { color: #475569; }
+      .project-grid { gap: 18px; }
+      .project-card {
+        min-height: clamp(290px, 32vw, 410px);
+        border-radius: 16px;
+        transition: transform .35s cubic-bezier(.2, .65, .25, 1), box-shadow .35s ease;
+      }
+      .project-card:hover {
+        box-shadow: 0 20px 40px rgba(22, 29, 36, .16);
+      }
+      .project-card:first-child { transform: translateY(28px); }
+      .project-card img { filter: saturate(1.18) brightness(1.04); }
+      .project-card::before {
+        background: linear-gradient(0deg, rgba(16, 22, 34, .82), rgba(16, 22, 34, .04) 74%);
+      }
+      .project-card span { color: var(--sun); }
+      .contact {
+        color: var(--forest);
+        background: #e6f9fc;
+      }
+      .contact a {
+        border-radius: 999px;
+        color: #fff;
+        background: var(--forest);
+        box-shadow: 0 10px 24px rgba(22, 29, 36, .16);
+        transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+      }
+      .contact a:hover {
+        background: var(--acid);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px rgba(255, 93, 93, .28);
+      }
+      .footer { color: rgba(255, 253, 248, .74); background: #161d24; }
+      .footer a { color: #fff; }
+
+      @media (max-width: 760px) {
+        .hero {
+          display: flex;
+          min-height: 780px;
+          color: #fff;
+          background: #202b42;
+        }
+        .hero::before {
+          inset: 0;
+          background-position: 58% center;
+          filter: saturate(.82) brightness(.57);
+        }
+        .hero::after {
+          inset: 0;
+          background: linear-gradient(0deg, rgba(18, 26, 42, .9), rgba(18, 26, 42, .08) 80%);
+        }
+        .site-header { border-bottom-color: rgba(255, 255, 255, .24); }
+        .brand-mark { border-color: rgba(255, 255, 255, .7); color: #ffac92; }
+        .header-link { color: #fff; }
+        .hero-content {
+          align-self: flex-end;
+          width: 100%;
+          padding: 190px var(--gutter) 64px;
+        }
+        .hero-content::after { display: none; }
+        .breadcrumb,
+        .hero-copy { color: rgba(255, 255, 255, .8); }
+        h1 { font-size: clamp(54px, 11vw, 78px); }
+        .hero-link { color: #ffac92; }
+        .capabilities,
+        .experience-band { grid-template-columns: 1fr; gap: 30px; }
+        .story-section,
+        .story-section--reverse { grid-template-columns: 1fr; gap: 36px; }
+        .story-section--reverse .story-image { order: 0; }
+        .story-section--reverse .story-copy { order: 1; }
+        .story-image { min-height: 400px; }
+        .project-grid { grid-template-columns: 1fr 1fr; }
+        .project-card:first-child { transform: none; }
+      }
+      @media (max-width: 520px) {
+        .hero { min-height: 740px; }
+        .hero-content { padding-right: 24px; padding-left: 24px; }
+        .capability-list { grid-template-columns: 1fr; }
+        .capability-list li:nth-child(even) { padding-left: 0; }
+        .story-image { min-height: 310px; }
+        .project-grid { grid-template-columns: 1fr; }
+        .project-card,
+        .project-card:first-child { min-height: 300px; }
+      }
+
+      .header-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .nav-toggle-icon {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        align-content: center;
+        justify-items: center;
+        gap: 5px;
+        border: 1px solid rgba(32, 43, 66, .35);
+        border-radius: 50%;
+      }
+      .nav-toggle-icon span {
+        width: 12px;
+        height: 1px;
+        background: currentColor;
+      }
+      .navigation-dialog {
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(480px, 100vw);
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        padding: 0;
+        overflow: auto;
+        border: 0;
+        color: var(--ink);
+        background: #161d24;
+        box-shadow: -24px 0 60px rgba(13, 20, 34, .36);
+      }
+      .navigation-dialog::backdrop {
+        background: rgba(13, 20, 34, .54);
+        backdrop-filter: blur(4px);
+      }
+      .navigation-dialog[open] { animation: navigation-enter .32s cubic-bezier(.2, .75, .25, 1); }
+      @keyframes navigation-enter {
+        from { transform: translateX(100%); }
+        to { transform: translateX(0); }
+      }
+      .navigation-drawer {
+        display: flex;
+        min-height: 100%;
+        flex-direction: column;
+        padding: 26px clamp(26px, 5vw, 46px) 30px;
+      }
+      .navigation-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, .18);
+      }
+      .navigation-top .brand { color: #fff; }
+      .navigation-top .brand-mark {
+        border-color: rgba(255, 255, 255, .7);
+        color: #ffac92;
+      }
+      .navigation-close {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, .3);
+        border-radius: 50%;
+        color: #fff;
+        background: transparent;
+        cursor: pointer;
+      }
+      .navigation-close:hover { color: #202b42; background: #ffac92; border-color: #ffac92; }
+      .navigation-close svg { width: 17px; height: 17px; }
+      .navigation-intro { padding: 30px 0 20px; }
+      .navigation-kicker,
+      .navigation-group-label {
+        margin: 0;
+        color: #ffac92;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .17em;
+        text-transform: uppercase;
+      }
+      .navigation-intro h2 {
+        margin: 12px 0 0;
+        color: #fff;
+        font-size: clamp(36px, 8vw, 52px);
+        font-weight: 600;
+        letter-spacing: -.07em;
+        line-height: .98;
+      }
+      .navigation-group-label { margin: 16px 0 5px; color: #a9b1c0; }
+      .navigation-links {
+        display: grid;
+        border-top: 1px solid rgba(255, 255, 255, .18);
+      }
+      .navigation-links a {
+        display: flex;
+        min-height: 47px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, .18);
+        color: #f7f5ef;
+        font-family: "Manrope", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -.02em;
+        transition: color .18s ease, padding .18s ease;
+      }
+      .navigation-links a:hover,
+      .navigation-links a[aria-current="page"] {
+        padding-left: 5px;
+        color: #ffac92;
+      }
+      .navigation-links a span {
+        color: #a9b1c0;
+        font-family: "DM Sans", sans-serif;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: .12em;
+      }
+      .navigation-footer {
+        margin-top: auto;
+        padding-top: 28px;
+        color: #c4cbd6;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .navigation-footer a {
+        display: inline-block;
+        margin-top: 9px;
+        color: #ffac92;
+        font-weight: 700;
+      }
+      .navigation-close:focus-visible,
+      .header-link:focus-visible,
+      .navigation-links a:focus-visible {
+        outline: 2px solid #ffac92;
+        outline-offset: 4px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .navigation-dialog[open] { animation: none; }
+        .navigation-links a,
+        .navigation-close { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <header class="site-header">
+          <a class="brand" href="index.html" aria-label="3 Flags home">
+            <span class="brand-mark" aria-hidden="true">3</span>
+            <span>3 FLAGS</span>
+          </a>
+          <button class="header-link" type="button" aria-haspopup="dialog" aria-controls="site-navigation" aria-expanded="false">
+            Explore
+            <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+          </button>
+        </header>
+        <div class="hero-content">
+          <p class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Theme parks</span></p>
+          <p class="eyebrow">01 / Theme park development &amp; management</p>
+          <h1 id="page-title">Big ideas.<br><span>Unforgettable</span><br>worlds.</h1>
+          <p class="hero-copy">We bring theme park destinations to life — shaping the vision, building the experience and managing every detail that keeps guests coming back.</p>
+          <a class="hero-link" href="#capabilities">Discover what we do
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="capabilities" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title">One destination.<br>Every detail.</h2>
+        <ul class="capability-list">
+          <li><span>01</span> Park design &amp; planning</li>
+          <li><span>02</span> Ride installation &amp; operations</li>
+          <li><span>03</span> Guest experience management</li>
+          <li><span>04</span> Safety &amp; maintenance</li>
+        </ul>
+      </section>
+
+      <section class="story-section" aria-labelledby="planning-title">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=1400&q=85" alt="Colorful amusement park attractions at dusk" loading="lazy">
+          <span class="story-image-label">01 / Design the destination</span>
+        </div>
+        <div class="story-copy">
+          <p class="section-kicker">From the first sketch</p>
+          <h2 id="planning-title">Park design &amp; planning</h2>
+          <p>Every remarkable park begins with a clear point of view. We help shape the masterplan, define the guest journey and connect attractions, operations and place into one coherent destination.</p>
+          <ul class="story-points">
+            <li>Destination vision &amp; concept development</li>
+            <li>Master planning &amp; attraction mix</li>
+            <li>Guest flow, zones &amp; supporting facilities</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="story-section story-section--reverse" aria-labelledby="rides-title">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=85" alt="Guests enjoying a brightly lit attraction after dark" loading="lazy">
+          <span class="story-image-label">02 / Bring it to life</span>
+        </div>
+        <div class="story-copy">
+          <p class="section-kicker">Built for opening day — and every day after</p>
+          <h2 id="rides-title">Ride installation &amp; operations</h2>
+          <p>From coordinating installation and commissioning through daily readiness, our teams help attractions perform as designed and become a seamless part of the wider park experience.</p>
+          <ul class="story-points">
+            <li>Installation coordination &amp; commissioning</li>
+            <li>Ride operations &amp; team readiness</li>
+            <li>Daily checks, scheduling &amp; performance oversight</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="experience-band" aria-labelledby="guest-title">
+        <div>
+          <p class="section-kicker">03 / Made for the guest</p>
+          <h2 id="guest-title">Guest experience management</h2>
+        </div>
+        <p>Every interaction contributes to a visit worth repeating. We bring together <strong>service, wayfinding, entertainment and on-the-ground operations</strong> to make every moment feel effortless, welcoming and memorable.</p>
+      </section>
+
+      <section class="story-section" aria-labelledby="safety-title">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1400&q=85" alt="Technician carrying out detailed equipment maintenance" loading="lazy">
+          <span class="story-image-label">04 / Care behind the scenes</span>
+        </div>
+        <div class="story-copy">
+          <p class="section-kicker">Always ready. Always looked after.</p>
+          <h2 id="safety-title">Safety &amp; maintenance</h2>
+          <p>Confident operations start with dependable systems and clear routines. We support a culture of care with planned maintenance, trained teams and consistent attention to operational standards.</p>
+          <ul class="story-points">
+            <li>Preventive maintenance &amp; asset care</li>
+            <li>Operational procedures &amp; team training</li>
+            <li>Daily readiness &amp; continuous improvement</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <div class="projects-heading">
+          <div>
+            <p class="section-kicker">Projects &amp; case studies</p>
+            <h2 id="projects-title">Places made for wonder.</h2>
+          </div>
+          <p>Approved project profiles and case studies will be added here as details become available.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <img src="https://images.unsplash.com/photo-1502136969935-8d8eef54d77b?auto=format&fit=crop&w=1400&q=85" alt="" loading="lazy">
+            <div><span>Case study / 01</span><h3>Destination development</h3><p>Approved project profile coming soon</p></div>
+          </article>
+          <article class="project-card">
+            <img src="https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy">
+            <div><span>Case study / 02</span><h3>Guest experience</h3><p>Approved project profile coming soon</p></div>
+          </article>
+          <article class="project-card">
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy">
+            <div><span>Case study / 03</span><h3>Park operations</h3><p>Approved project profile coming soon</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-label="Get in touch">
+        <p>Have a destination in mind? Let's make it unforgettable.</p>
+        <a href="mailto:hello@3flags.example?subject=Theme%20Park%20Development">
+          Start a conversation
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </section>
+    </main>
+    <dialog class="navigation-dialog" id="site-navigation" aria-labelledby="navigation-title">
+      <div class="navigation-drawer">
+        <div class="navigation-top">
+          <a class="brand" href="index.html" aria-label="3 Flags home">
+            <span class="brand-mark" aria-hidden="true">3</span>
+            <span>3 FLAGS</span>
+          </a>
+          <button class="navigation-close" type="button" aria-label="Close navigation" autofocus>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="navigation-intro">
+          <p class="navigation-kicker">3 Flags / Explore</p>
+          <h2 id="navigation-title">Find your<br>next experience.</h2>
+        </div>
+        <nav aria-label="Main navigation">
+          <p class="navigation-group-label">Discover</p>
+          <div class="navigation-links">
+            <a href="index.html"><span>Home</span><span>01</span></a>
+            <a href="theme-park-development.html#capabilities" aria-current="page"><span>Theme Park Development &amp; Management</span><span>02</span></a>
+            <a href="index.html#water-parks"><span>Water Parks</span><span>03</span></a>
+            <a href="index.html#events"><span>Events</span><span>04</span></a>
+            <a href="index.html#sports"><span>Sports &amp; Fitness</span><span>05</span></a>
+            <a href="index.html#engineering"><span>Manufacturing &amp; Engineering</span><span>06</span></a>
+            <a href="index.html#operations"><span>Facility Operations</span><span>07</span></a>
+          </div>
+          <p class="navigation-group-label">More</p>
+          <div class="navigation-links">
+            <a href="#projects"><span>Projects &amp; Case Studies</span><span>08</span></a>
+            <a href="#contact"><span>Contact</span><span>09</span></a>
+          </div>
+        </nav>
+        <div class="navigation-footer">
+          Planning a new destination?
+          <br><a href="mailto:hello@3flags.example?subject=Start%20a%20Conversation">Let’s talk about it ↗</a>
+        </div>
+      </div>
+    </dialog>
+    <footer class="footer">
+      <a href="index.html">← Back to 3 Flags</a>
+      <span>© 3 Flags / Theme park development &amp; management</span>
+    </footer>
+    <script>
+      (() => {
+        const menuButton = document.querySelector(".header-link");
+        const navigation = document.querySelector("#site-navigation");
+        const closeButton = navigation.querySelector(".navigation-close");
+
+        menuButton.addEventListener("click", () => {
+          navigation.showModal();
+          menuButton.setAttribute("aria-expanded", "true");
+        });
+        closeButton.addEventListener("click", () => navigation.close());
+        navigation.addEventListener("click", (event) => {
+          if (event.target === navigation) navigation.close();
+        });
+        navigation.addEventListener("close", () => {
+          menuButton.setAttribute("aria-expanded", "false");
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && navigation.open) {
+            event.preventDefault();
+            navigation.close();
+          }
+        });
+        navigation.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => navigation.close());
+        });
+      })();
+    </script>
+  </body>
+</html>
